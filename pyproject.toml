@@ -7,7 +7,7 @@ dependencies = [
     "pydantic>=2.7",
     "pandas>=2.2",
     "numpy>=1.26",
-    "xgboost>=2.0",
+    "xgboost-cpu>=2.0",
 ]
 
 [tool.vercel]
