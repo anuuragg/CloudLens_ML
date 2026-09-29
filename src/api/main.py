@@ -19,9 +19,11 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # for model_wrappers
-from model_wrappers import CloudLensForecaster, CloudLensOptimizer  # noqa: F401  needed for unpickling
+_here = Path(__file__).resolve().parent
+sys.path.insert(0, str(_here))          # this dir (src/api/), for schemas.py and inference.py
+sys.path.insert(0, str(_here.parent))   # src/, for model_wrappers.py
 
+from model_wrappers import CloudLensForecaster, CloudLensOptimizer  # noqa: F401  needed for unpickling
 from schemas import PredictRequest, ForecastResponse, OptimizeResponse, AnalyzeResponse
 from inference import run_forecast, run_optimize
 
