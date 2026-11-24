@@ -18,6 +18,14 @@ uvicorn main:app --reload --app-dir .
 # interactive docs: http://localhost:8000/docs
 ```
 
+## Browser CORS
+
+The API allows `http://localhost:5173` and `http://127.0.0.1:5173` by
+default. Set `CORS_ORIGINS` to a comma-separated list of exact frontend
+origins in the deployment environment, for example
+`https://your-frontend.example,https://preview.example`, then redeploy the
+API. Include the scheme and host, without a path or trailing slash.
+
 ## Endpoints
 
 | Method | Path | Returns |

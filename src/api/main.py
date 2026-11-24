@@ -13,11 +13,13 @@ Docs:
     http://localhost:8000/docs
 """
 import pickle
+import os
 import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 _here = Path(__file__).resolve().parent
 sys.path.insert(0, str(_here))          # this dir (src/api/), for schemas.py and inference.py
@@ -46,6 +48,25 @@ app = FastAPI(
     description="Cost forecasting and resource-optimization scoring for AWS/Azure/GCP usage data.",
     version="1.0.0",
     lifespan=lifespan,
+)
+
+# Browsers send an OPTIONS preflight before JSON POST requests. Keep local
+# development origins enabled by default and allow deployments to add their
+# frontend origins through CORS_ORIGINS (comma-separated).
+cors_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if origin.strip()
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=cors_origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
